@@ -11,11 +11,12 @@ Yurt dışı hisse/temettü kazançlarının Türkiye'de beyanı için statik si
 - Yeni sayfa eklenince `sitemap.xml` güncellenmeli.
 - `CLAUDE.md` ve `AGENTS.md`, `.vercelignore` ile yayından hariç tutulur.
 
-## Durum (son güncelleme: 13 Ekim 2026)
+## Durum (son güncelleme: 10 Aralık 2026)
 - 7 Ekim: sayfa adlarındaki " 2.html" ekleri düzeltildi, sitemap güncellendi.
 - Kur güncellemesi otomatik çalışıyor.
 - 13 Ekim: Analytics, JSON-LD şema, ana sayfa og etiketleri, yasal sayfalar eklendi; gereksiz `github/` klasörü silindi.
 - Sıradaki: kendi alan adı (AdSense vercel.app kabul etmiyor), ardından AdSense (yayıncı kimliği freelancer-vergi'deki ile aynı) ve `ads.txt`.
+- 10 Aralık: `.claude/` eklendi: `claude-code-setup` eklentisi açık; `.claude/hooks/sayfa_kontrol.py` kökteki bir `.html` yazılınca sitemap kaydı, Analytics betiği, freelancervergi.com.tr linki ve (yasal sayfalar hariç) JSON-LD yoksa uyarır. `.claude` `.vercelignore`'da.
 
 ## Kullanıcı ve çalışma şekli
 - Kullanıcıyla Türkçe konuş. Saat dilimi: Europe/Istanbul (UTC+3).
