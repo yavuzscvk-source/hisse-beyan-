@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-YASAL = {"hakkinda.html", "iletisim.html", "gizlilik-politikasi.html"}
+YASAL = {"hakkinda.html", "iletisim.html", "gizlilik-politikasi.html", "color-factory-privacy.html"}
 
 try:
     veri = json.load(sys.stdin)

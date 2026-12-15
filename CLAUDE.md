@@ -16,6 +16,7 @@ Yurt dışı hisse/temettü kazançlarının Türkiye'de beyanı için statik si
 - Kur güncellemesi otomatik çalışıyor.
 - 13 Ekim: Analytics, JSON-LD şema, ana sayfa og etiketleri, yasal sayfalar eklendi; gereksiz `github/` klasörü silindi.
 - Sıradaki: kendi alan adı (AdSense vercel.app kabul etmiyor), ardından AdSense (yayıncı kimliği freelancer-vergi'deki ile aynı) ve `ads.txt`.
+- 15 Aralık: `color-factory-privacy.html` (İngilizce): Color Factory oyununun App Store gizlilik politikası (LevelPlay/Unity Ads, ATT, cihazda kayıt). Yasal sayfa sayılır (JSON-LD yok, hook YASAL listesinde). Oyun reklam/veri değişirse güncellenmeli.
 - 10 Aralık: `.claude/` eklendi: `claude-code-setup` eklentisi açık; `.claude/hooks/sayfa_kontrol.py` kökteki bir `.html` yazılınca sitemap kaydı, Analytics betiği, freelancervergi.com.tr linki ve (yasal sayfalar hariç) JSON-LD yoksa uyarır. `.claude` `.vercelignore`'da.
 
 ## Kullanıcı ve çalışma şekli
