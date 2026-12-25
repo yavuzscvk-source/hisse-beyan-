@@ -18,6 +18,7 @@ Yurt dışı hisse/temettü kazançlarının Türkiye'de beyanı için statik si
 - Sıradaki: kendi alan adı (AdSense vercel.app kabul etmiyor), ardından AdSense (yayıncı kimliği freelancer-vergi'deki ile aynı) ve `ads.txt`.
 - 15 Aralık: `color-factory-privacy.html` (İngilizce): Color Factory oyununun App Store gizlilik politikası (LevelPlay/Unity Ads, ATT, cihazda kayıt). Yasal sayfa sayılır (JSON-LD yok, hook YASAL listesinde). Oyun reklam/veri değişirse güncellenmeli.
 - 25 Aralık: ücretli rapor için ilgi testi. Sonucun altındaki "Ayrıntılı rapora bak" düğmesi `ayrintili-rapor.html` sayfasını açar; tıklama Vercel Analytics'te bu sayfanın görüntülemesidir (özel olay kullanılmadı), "Haber ver" e-postası daha güçlü işarettir. Sayfa bilerek `noindex` ve sitemap dışı (hook uyarısı beklenir). Rapor henüz yok, satış yok; ödeme eklemeden önce mali müşavir görüşü alınacak (3568).
+- 25 Aralık (2): `midas-vergi-beyani.html` rehberi (kaynak: Midas yardım sayfaları; beyanname kodları 2025 yılı formundan, Mart 2027'de formla karşılaştırılmalı). Hesaplayıcı Midas dosyasını okumuyor. `yufe.json` 2026-09'da kaldı: Kasım ve Aralık 2026 satışlarının endekslenmesi için Ekim ve Kasım değerleri TÜİK'ten eklenmeli.
 - 10 Aralık: `.claude/` eklendi: `claude-code-setup` eklentisi açık; `.claude/hooks/sayfa_kontrol.py` kökteki bir `.html` yazılınca sitemap kaydı, Analytics betiği, freelancervergi.com.tr linki ve (yasal sayfalar hariç) JSON-LD yoksa uyarır. `.claude` `.vercelignore`'da.
 
 ## Kullanıcı ve çalışma şekli
