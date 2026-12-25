@@ -2,7 +2,7 @@
 "_meta": {
 "seri": "TUIK Yi-UFE (2003=100)",
 "not": "2024-2026 degerleri TUIK'in acikladigi degisim oranlariyla dogrulandi; onceki yillar ayni kaynaktan, ayrica TUIK'ten teyit edilmeli",
-"son_ay": "2026-09"
+"son_ay": "2026-11"
 },
 "index": {
 "2026-01": 4910.53,
@@ -14,6 +14,8 @@
 "2026-07": 5637.14,
 "2026-08": 5781.74,
 "2026-09": 5901.26,
+"2026-10": 5998.51,
+"2026-11": 6076.82,
 "2025-01": 3861.33,
 "2025-02": 3943.01,
 "2025-03": 4017.3,

@@ -431,7 +431,7 @@
         kod: 'ENVANTER',
         mesaj: 'Şu hisselerin satışı için alış kaydı bulunamadı ve hesaba katılmadı: ' + parca.join('; ') +
           (eksikSira.length > 6 ? '; ve ' + (eksikSira.length - 6) + ' hisse daha' : '') +
-          '. Alışın yapıldığı yılların dosyalarını da ekleyin. Hesapta açığa satış varsa bu araç onu hesaplayamaz.'
+          '. Alışın yapıldığı yılların dosyalarını ekleyin ya da alışı elle girin. Hesapta açığa satış varsa bu araç onu hesaplayamaz.'
       });
     }
 

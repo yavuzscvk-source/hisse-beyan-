@@ -4,6 +4,7 @@ Yurt dışı hisse/temettü kazançlarının Türkiye'de beyanı için statik si
 
 ## Yapı
 - `index.html` + konu sayfaları (`ibkr-vergi-beyani.html`, `yurt-disi-hisse-vergisi.html`, `yurt-disi-temettu-beyani.html`, `yi-ufe-endeksleme.html`, `yurt-disi-hisse-zarar-mahsubu.html`, `yurt-disi-hisse-vergi-istisnasi.html`, `yurt-disi-hisse-vergi-ornegi.html`).
+- `stil.css`: bütün sayfaların ortak stili (sayfa içine `<style>` yazma).
 - `engine.js`: hesaplama motoru. `rates.json`: TCMB kurları. `yufe.json`: Yİ-ÜFE endeksleri.
 - `rates.py` + `.github/workflows/rates.yml`: hafta içi 16:30 TR'de kurları çekip "Kurlar guncellendi" commit'i atar (kur-botu).
 - Yasal sayfalar: `hakkinda.html`, `iletisim.html`, `gizlilik-politikasi.html` (iletişim e-postası: freelancervergi@gmail.com).
@@ -18,7 +19,9 @@ Yurt dışı hisse/temettü kazançlarının Türkiye'de beyanı için statik si
 - Sıradaki: kendi alan adı (AdSense vercel.app kabul etmiyor), ardından AdSense (yayıncı kimliği freelancer-vergi'deki ile aynı) ve `ads.txt`.
 - 15 Aralık: `color-factory-privacy.html` (İngilizce): Color Factory oyununun App Store gizlilik politikası (LevelPlay/Unity Ads, ATT, cihazda kayıt). Yasal sayfa sayılır (JSON-LD yok, hook YASAL listesinde). Oyun reklam/veri değişirse güncellenmeli.
 - 25 Aralık: ücretli rapor için ilgi testi. Sonucun altındaki "Ayrıntılı rapora bak" düğmesi `ayrintili-rapor.html` sayfasını açar; tıklama Vercel Analytics'te bu sayfanın görüntülemesidir (özel olay kullanılmadı), "Haber ver" e-postası daha güçlü işarettir. Sayfa bilerek `noindex` ve sitemap dışı (hook uyarısı beklenir). Rapor henüz yok, satış yok; ödeme eklemeden önce mali müşavir görüşü alınacak (3568).
-- 25 Aralık (2): `midas-vergi-beyani.html` rehberi (kaynak: Midas yardım sayfaları; beyanname kodları 2025 yılı formundan, Mart 2027'de formla karşılaştırılmalı). Hesaplayıcı Midas dosyasını okumuyor. `yufe.json` 2026-09'da kaldı: Kasım ve Aralık 2026 satışlarının endekslenmesi için Ekim ve Kasım değerleri TÜİK'ten eklenmeli.
+- 25 Aralık (2): `midas-vergi-beyani.html` rehberi (kaynak: Midas yardım sayfaları; beyanname kodları 2025 yılı formundan, Mart 2027'de formla karşılaştırılmalı). Hesaplayıcı Midas dosyasını okumuyor, işlemler elle girilebiliyor.
+- 25 Aralık (3): `yufe.json`'a Ekim (5.998,51) ve Kasım 2026 (6.076,82) eklendi; düzeyler ikincil tablolardan, TÜİK'in aylık/yıllık/yılbaşı oranlarıyla sağlandı (TÜİK veri portalı otomatik okumaya 403 veriyor). 2026 satışları için tamam; Aralık değeri 2027 Ocak satışları için gerekli (`son_ay` da güncellenmeli).
+- 25 Aralık (4): yeni tasarım: ortak `stil.css` (color-factory-privacy hariç bütün sayfalar), kendi sunduğumuz yazı tipi `font/` (Schibsted Grotesk, OFL), `og.png`. Ana sayfada “Elle gir”: kayıtlar `elleCsv()` ile IBKR biçimine çevrilip aynı motorla hesaplanır (alış, satış, temettü, bölünme); liste dosya olarak saklanıp geri yüklenebilir, tarayıcıda kalıcı kayıt yok. Beyan takvimi sayacı, taksitler ve SSS eklendi. Logodaki ₺ sistem yazı tipiyle yazılmalı (SG'de £'ye benziyor).
 - 10 Aralık: `.claude/` eklendi: `claude-code-setup` eklentisi açık; `.claude/hooks/sayfa_kontrol.py` kökteki bir `.html` yazılınca sitemap kaydı, Analytics betiği, freelancervergi.com.tr linki ve (yasal sayfalar hariç) JSON-LD yoksa uyarır. `.claude` `.vercelignore`'da.
 
 ## Kullanıcı ve çalışma şekli

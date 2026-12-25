@@ -4,114 +4,40 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="2g-no2ZcaUtiGabgNoffLPh6sLuSZCmXQLwOlYO7fBY" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yurt Dışı Hisse Vergi Hesaplama — IBKR Ekstresinden Beyan Tutarı</title>
-<meta name="description" content="Interactive Brokers ekstrenizi yükleyin; FIFO, TCMB döviz alış kuru ve Yİ-ÜFE endekslemesiyle beyan edilecek değer artışı kazancını adım adım görün. Dosyanız cihazınızdan çıkmaz.">
+<title>Yurt Dışı Hisse Vergi Hesaplama — IBKR, Midas ve Diğerleri</title>
+<meta name="description" content="Yurt dışı hisse satış kazancınızı ücretsiz hesaplayın: IBKR ekstresini yükleyin ya da Midas ve diğer kurumlardaki işlemleri elle girin. FIFO, TCMB kuru ve Yİ-ÜFE endekslemesi adım adım.">
 <link rel="canonical" href="https://hisse-beyan.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a6a52%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3E%E2%82%BA%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#f5f4ef; --card:#ffffff; --ink:#151a21; --muted:#5b6470; --line:#dedbd2;
-  --accent:#0a6a52; --accent-ink:#ffffff; --soft:#e7f1ed; --warn:#8a5a00; --warn-bg:#fdf3dc;
-  --loss:#a3271f; --gain:#0a6a52;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0f1317; --card:#171c22; --ink:#e9e6df; --muted:#9aa3ad; --line:#2a313a;
-    --accent:#52c9a2; --accent-ink:#0f1317; --soft:#17302a; --warn:#f0c36a; --warn-bg:#2e2716;
-    --loss:#ff8b80; --gain:#52c9a2;
-  }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
-header{padding:20px 0 4px;display:flex;align-items:center;gap:10px}
-.logo{width:28px;height:28px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:15px}
-.brand{font-weight:650;letter-spacing:-.01em}
-h1{font-size:28px;line-height:1.18;letter-spacing:-.02em;margin:22px 0 10px;text-wrap:balance}
-h2{font-size:19px;letter-spacing:-.01em;margin:0 0 12px}
-h3{font-size:16px;margin:18px 0 6px}
-p{margin:0 0 12px}
-.lead{color:var(--muted);font-size:17px;margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
-.privacy{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14.5px;margin:0 0 6px}
-.privacy b{display:block}
-.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;border-radius:10px;padding:13px 16px;width:100%;cursor:pointer;display:block;text-align:center}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn+.btn{margin-top:10px}
-.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.files{list-style:none;padding:0;margin:12px 0 0;font-size:14.5px}
-.files li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.files span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.files button{border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
-label{display:block;font-size:14.5px;font-weight:600;margin:14px 0 6px}
-select,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
-.hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
-details{border-top:1px solid var(--line);padding:12px 0}
-details:last-child{padding-bottom:0}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--muted);font-weight:400}
-details[open]>summary::after{content:"–"}
-.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:6px}
-.rows{margin:14px 0 0;padding:0}
-.rows div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.rows dt{color:var(--muted)}
-.rows dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.gain{color:var(--gain)} .loss{color:var(--loss)}
-.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14.5px;margin:10px 0}
-.warn ul{margin:6px 0 0;padding-left:18px}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:3px 10px;margin-bottom:10px}
-.lot summary{font-weight:500;font-size:15px}
-.lot>summary::after,.lot[open]>summary::after{content:""}
-.lot .l{min-width:0}
-.lot .l small{display:block;color:var(--muted);font-size:13px}
-.lot .r{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.steps{font-size:14px;color:var(--muted);margin:10px 0 2px;padding:0;list-style:none}
-.steps li{padding:5px 0;display:flex;justify-content:space-between;gap:12px}
-.steps li span:last-child{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
-.more{margin-top:12px}
-.small{font-size:13.5px;color:var(--muted)}
-.hidden{display:none}
-ol.how{padding-left:20px;margin:0 0 12px}
-ol.how li{margin-bottom:6px}
-a{color:var(--accent)}
-footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
-
-.printonly{display:none}
-@media print{
-  :root{--bg:#fff;--card:#fff;--ink:#000;--muted:#333;--line:#bbb;--accent:#000;--soft:#fff;--warn:#000;--warn-bg:#fff;--loss:#000;--gain:#000}
-  body{background:#fff;font-size:12px}
-  header,.privacy,#adim1,#adim2,#durum,#rehberler,.ilgi,footer,.btn,.more,h1,.lead,#sonuc ~ .card,.hint{display:none!important}
-  .printonly{display:block!important;margin:0 0 12px}
-  .printonly h2{font-size:18px;margin:0 0 4px}
-  .card{border:0;padding:0;margin:10px 0;break-inside:avoid}
-  details.lot{break-inside:avoid;border-top:1px solid var(--line)}
-  details.lot>summary{font-weight:600}
-  .big{font-size:24px}
-  .warn{border:1px solid #888}
-}
-</style>
-<meta property="og:type" content="website"><meta property="og:title" content="Yurt Dışı Hisse Vergi Hesaplama — IBKR Ekstresinden Beyan Tutarı"><meta property="og:description" content="Interactive Brokers ekstrenizi yükleyin; FIFO, TCMB döviz alış kuru ve Yİ-ÜFE endekslemesiyle beyan edilecek değer artışı kazancını adım adım görün. Dosyanız cihazınızdan çıkmaz."><meta property="og:url" content="https://hisse-beyan.vercel.app/"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Hisse Beyan"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Hisse Beyan", "url": "https://hisse-beyan.vercel.app/", "inLanguage": "tr-TR"}, {"@type": "WebApplication", "name": "Yurt Dışı Hisse Vergi Hesaplayıcı", "url": "https://hisse-beyan.vercel.app/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr-TR", "description": "Interactive Brokers ekstrenizi yükleyin; FIFO, TCMB döviz alış kuru ve Yİ-ÜFE endekslemesiyle beyan edilecek değer artışı kazancını adım adım görün. Dosyanız cihazınızdan çıkmaz.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}]}</script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head>
+<link rel="preload" href="/font/sg-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/stil.css"><meta name="theme-color" content="#0d3329"><meta property="og:image" content="https://hisse-beyan.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Yurt Dışı Hisse Vergi Hesaplama — IBKR, Midas ve Diğerleri"><meta property="og:description" content="Yurt dışı hisse satış kazancınızı ücretsiz hesaplayın: IBKR ekstresini yükleyin ya da Midas ve diğer kurumlardaki işlemleri elle girin. FIFO, TCMB kuru ve Yİ-ÜFE endekslemesi adım adım."><meta property="og:url" content="https://hisse-beyan.vercel.app/"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Hisse Beyan"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Hisse Beyan", "url": "https://hisse-beyan.vercel.app/", "inLanguage": "tr-TR"}, {"@type": "WebApplication", "name": "Yurt Dışı Hisse Vergi Hesaplayıcı", "url": "https://hisse-beyan.vercel.app/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr-TR", "description": "Yurt dışı hisse satış kazancınızı ücretsiz hesaplayın: IBKR ekstresini yükleyin ya da Midas ve diğer kurumlardaki işlemleri elle girin. FIFO, TCMB kuru ve Yİ-ÜFE endekslemesi adım adım.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Midas veya başka bir aracı kurum kullanıyorum. Hesap yapabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. “Elle gir” bölümünden alış, satış ve temettülerinizi tek tek yazın; hesap aynı kurallarla yapılır. Dosya yükleme şu anda yalnızca IBKR'nin CSV ekstresini destekliyor."}}, {"@type": "Question", "name": "Kazancım küçük, yine de beyan etmem gerekir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Yurt dışı hisse satış kazancında istisna tutarı yoktur; kazanç ne kadar olursa olsun beyan edilir. Temettüde ise yıllık sınır vardır: 2026 için 22.000 TL."}}, {"@type": "Question", "name": "Zarar ettim, ne olacak?", "acceptedAnswer": {"@type": "Answer", "text": "Aynı yıl içindeki zararlı satışlar kârlı satışlardan düşülür. Yıl zararla kapanırsa bu satışlardan vergi doğmaz, zarar sonraki yıla devretmez."}}, {"@type": "Question", "name": "Satmadığım hisseler için vergi çıkar mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Satış kazancı hisse satıldığında doğar. Elinizde tuttuğunuz hissenin değer artışı beyan edilmez."}}, {"@type": "Question", "name": "Verilerim nereye gidiyor?", "acceptedAnswer": {"@type": "Answer", "text": "Hiçbir yere. Dosyanız da elle girdiğiniz işlemler de yalnızca tarayıcınızda işlenir. Sayfayı kapattığınızda silinir."}}]}]}</script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
-<div class="wrap">
-  <header><div class="logo" aria-hidden="true">₺</div><div class="brand">Hisse Beyan</div></header>
+<header class="ust"><div class="ic"><a class="marka" href="/"><span class="logo" aria-hidden="true">₺</span>Hisse Beyan</a><nav aria-label="Ana menü"><a href="/">Hesapla</a><a href="/#rehberler">Rehberler</a></nav></div></header>
+<main>
+<div class="giris"><div class="genis">
+  <div><h1>Yurt dışı hisse kazancınızın vergisini hesaplayın</h1>
+  <p class="lead">IBKR ekstrenizi yükleyin ya da Midas ve diğer kurumlardaki işlemlerinizi elle girin. Beyan edeceğiniz tutarı, hesabın her adımıyla birlikte görün. Ücretsiz, üyelik yok.</p></div>
+  <div class="takvim"><b id="tkBaslik">Beyan dönemi: Mart</b><ul>
+    <li><span id="tkYil">Geçen yılın kazançları</span><span>1–31 Mart</span></li>
+    <li><span>1. taksit</span><span>Mart sonu</span></li>
+    <li><span>2. taksit</span><span>Temmuz sonu</span></li></ul></div>
+</div></div>
 
-  <h1>Yurt dışı hisse kazancınızı beyannameye hazır hale getirin</h1>
-  <p class="lead">Interactive Brokers ekstrenizi yükleyin. Her satışı alışıyla eşleştirir, işlem günündeki TCMB kuruyla TL'ye çevirir, enflasyon endekslemesini uygular ve beyan edeceğiniz tutarı adım adım gösterir.</p>
-
-  <div class="privacy"><span aria-hidden="true">🔒</span><span><b>Dosyanız bu cihazdan çıkmaz.</b>Hesap tarayıcınızın içinde yapılır; ekstreniz hiçbir sunucuya gönderilmez, hesap açmanız gerekmez.</span></div>
-
+<div class="genis">
+<div class="printonly"><h2>Hisse Beyan — yurt dışı hisse değer artışı kazancı raporu</h2><div id="yazTarih"></div><p>Bu rapor bir hesaplama yardımcısıdır; vergi danışmanlığı değildir. Beyannameden önce doğrulayın.</p></div>
+<div class="arac">
+<div>
   <section class="card" id="adim1">
-    <h2>1. Ekstrenizi ekleyin</h2>
-    <label class="btn" for="dosya" id="dosyaBtn">IBKR dosyası seç (CSV)</label>
-    <input type="file" id="dosya" multiple accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel">
-    <button class="btn ghost" id="ornekBtn" type="button">Örnek veriyle dene</button>
-    <ul class="files" id="dosyaListe"></ul>
-    <p class="hint">Hisseyi aldığınız yıldan sattığınız yıla kadar her yılın dosyasını ekleyin. Alış kaydı olmayan satış hesaplanamaz.</p>
-    <details style="margin-top:14px">
+    <h2>1. İşlemlerinizi ekleyin</h2>
+    <div class="sekme" role="group" aria-label="İşlem ekleme yolu">
+      <button type="button" id="skDosya" aria-pressed="true" aria-controls="pDosya">IBKR dosyası</button>
+      <button type="button" id="skElle" aria-pressed="false" aria-controls="pElle">Elle gir (Midas vb.)</button>
+    </div>
+    <div id="pDosya">
+      <input type="file" id="dosya" multiple accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel">
+      <label class="btn" for="dosya" id="dosyaBtn" style="margin-top:0">Dosya seç (CSV)</label>
+      <button class="btn ghost" id="ornekBtn" type="button">Örnek veriyle dene</button>
+      <p class="hint">Hisseyi aldığınız yıldan sattığınız yıla kadar her yılın dosyasını ekleyin. Alış kaydı olmayan satış hesaplanamaz.</p>
+      <details style="margin-top:14px">
       <summary>Dosyayı IBKR'den nasıl indiririm?</summary>
       <ol class="how" style="margin-top:10px">
         <li>IBKR'ye girin: <b>Performance &amp; Reports → Statements</b>.</li>
@@ -120,10 +46,34 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
         <li><b>Download</b>'a dokunun. Bunu her yıl için tekrarlayın.</li>
       </ol>
     </details>
+    </div>
+    <form id="pElle" class="hidden" novalidate>
+      <div id="elleForm">
+      <label for="eTur">Ne eklemek istiyorsunuz?</label>
+      <select id="eTur"><option value="AL">Alış</option><option value="SAT">Satış</option><option value="TEM">Temettü</option><option value="BOL">Hisse bölünmesi</option></select>
+      <div class="ikili">
+        <div><label for="eSembol">Hisse kodu</label><input type="text" id="eSembol" placeholder="AAPL" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="12"></div>
+        <div><label for="eTarih">Tarih</label><input type="date" id="eTarih" min="2015-01-02"></div>
+        <div data-tur="AL SAT"><label for="eAdet">Adet</label><input type="text" id="eAdet" inputmode="decimal" autocomplete="off" placeholder="10"></div>
+        <div data-tur="AL SAT"><label for="eFiyat">Bir adedin fiyatı</label><input type="text" id="eFiyat" inputmode="decimal" autocomplete="off" placeholder="200,50"></div>
+        <div data-tur="AL SAT"><label for="eKom">Komisyon</label><input type="text" id="eKom" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div data-tur="TEM"><label for="eTem">Brüt temettü</label><input type="text" id="eTem" inputmode="decimal" autocomplete="off" placeholder="25"></div>
+        <div data-tur="TEM"><label for="eStp">Kesilen vergi</label><input type="text" id="eStp" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div data-tur="BOL"><label for="eOran">1 hisse kaç oldu?</label><input type="text" id="eOran" inputmode="decimal" autocomplete="off" placeholder="10"></div>
+        <div data-tur="AL SAT TEM"><label for="ePb">Para birimi</label><select id="ePb"><option value="USD">Dolar (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">Sterlin (GBP)</option></select></div>
+      </div>
+      <p class="hint" data-tur="BOL">Bölünmeden sonraki ilk işlem gününü yazın. Birleşmede ondalık girin: 10 hisse 1 olduysa 0,1.</p>
+      <p class="hata" id="eHata" role="alert"></p>
+      <button class="btn" type="submit" id="eEkle">Alışı ekle</button>
+      </div>
+      <ul class="files" id="elleListe"></ul>
+      <div id="elleAlt" class="hidden"><button class="btn ghost more" type="button" id="elleKaydet">Listeyi dosya olarak sakla</button>
+      <p class="hint">Sayfayı kapatınca liste silinir. Sakladığınız dosyayı sonra “IBKR dosyası” bölümünden geri yükleyebilirsiniz.</p></div>
+    </form>
+    <ul class="files" id="dosyaListe"></ul>
+    <p class="gizli-not"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7" rx="1.6"/><path d="M5 7V4.8a3 3 0 0 1 6 0V7"/></svg><span>Verileriniz bu cihazdan çıkmaz. Hesap tarayıcınızda yapılır, sunucuya gönderilmez.</span></p>
   </section>
-
-  <div id="durum"></div>
-
+  <div id="durum" aria-live="polite"></div>
   <section class="card hidden" id="adim2">
     <h2>2. Yıl ve varsayımlar</h2>
     <label for="yil">Beyan yılı (gelirin elde edildiği yıl)</label>
@@ -152,33 +102,65 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
       </select>
     </details>
   </section>
-
-  <div class="printonly"><h2>Hisse Beyan — yurt dışı hisse değer artışı kazancı raporu</h2><div id="yazTarih"></div><p>Bu rapor bir hesaplama yardımcısıdır; vergi danışmanlığı değildir. Beyannameden önce doğrulayın.</p></div>
-  <div id="sonuc"></div>
-
-  <section class="card">
-    <h2>Hesap nasıl yapılıyor?</h2>
-    <ol class="how">
-      <li><b>Eşleştirme (FIFO):</b> Satılan hisse, o hissenin en eski alışıyla eşleştirilir.</li>
-      <li><b>TL'ye çevirme:</b> Alış tutarı alış günündeki, satış tutarı satış günündeki TCMB döviz alış kuruyla çevrilir.</li>
-      <li><b>Endeksleme:</b> Alıştan satışa Yİ-ÜFE artışı %10 veya üzerindeyse alış maliyeti bu oranda artırılır. Alış ayından ve satış ayından bir önceki ayın endeksi kullanılır.</li>
-      <li><b>Mahsup:</b> Aynı yıl içindeki zararlar kârlardan düşülür. Kalan tutar değer artışı kazancıdır.</li>
-    </ol>
-    <p class="small">Yurt dışı hisse satış kazancında istisna tutarı yoktur; kazanç ne kadar olursa olsun izleyen yılın mart ayında yıllık beyannameyle bildirilir. Kaynaklar: Gelir Vergisi Kanunu mükerrer 80 ve mükerrer 81. maddeler, TCMB gösterge niteliğindeki kurlar, TÜİK Yİ-ÜFE (2003=100).</p>
-    <p class="small"><b>Önemli:</b> Bu araç bir hesaplama yardımcısıdır; vergi danışmanlığı veya yatırım tavsiyesi değildir. Sonuçları beyanname vermeden önce bir mali müşavirle doğrulayın. Opsiyon, vadeli işlem, tahvil ve transferle gelen hisseler hesaba katılmaz.</p>
-  </section>
-
-  <section class="card" id="rehberler"><h2>Rehberler</h2><p style="margin:0 0 10px"><a href="/ibkr-vergi-beyani">IBKR ile Yurt Dışı Hisse Vergisi Nasıl Beyan Edilir? Adım Adım Rehber</a></p><p style="margin:0 0 10px"><a href="/midas-vergi-beyani">Midas Amerikan Borsası Vergi Beyanı Nasıl Yapılır? Adım Adım (2026 Kazançları)</a></p><p style="margin:0 0 10px"><a href="/yurt-disi-hisse-vergisi">Yurt Dışı Hisse Senedi Kazancı Vergisi: Kurallar ve Sık Sorulanlar (2026)</a></p><p style="margin:0 0 10px"><a href="/yi-ufe-endeksleme">Yİ-ÜFE Endekslemesi Nedir? Hisse Satış Kazancında Maliyet Nasıl Artırılır</a></p><p style="margin:0 0 10px"><a href="/yurt-disi-temettu-beyani">Yurt Dışı Temettü (Kâr Payı) Beyanı: Sınır, Kur ve Stopaj Mahsubu</a></p><p style="margin:0 0 10px"><a href="/yurt-disi-hisse-vergi-istisnasi">Yurt Dışı Hisse Kazancında Vergi İstisnası Var mı? (2025–2026)</a></p><p style="margin:0 0 10px"><a href="/yurt-disi-hisse-zarar-mahsubu">Yurt Dışı Hisse Zararı Kârdan Nasıl Düşülür? Zarar Mahsubu Rehberi</a></p><p style="margin:0 0 10px"><a href="/yurt-disi-hisse-vergi-ornegi">Yurt Dışı Hisse Vergisi Hesaplama Örneği: Kur, Komisyon ve Endeksleme Adım Adım</a></p></section>
-
-  <footer><span id="veriBilgi"></span><nav class="yasal" aria-label="Site bilgileri" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:14px"><a href="/hakkinda">Hakkında</a><a href="/iletisim">İletişim</a><a href="/gizlilik-politikasi">Gizlilik ve Çerezler</a><a href="https://www.freelancervergi.com.tr" rel="noopener">Freelancer vergi hesaplama</a></nav></footer>
 </div>
+<div>
+  <div id="sonuc"></div>
+  <section class="card sonuckart" id="bos">
+    <span class="tag">Örnek hesap</span>
+    <div class="etiket">Beyan edilecek kazanç</div>
+    <div class="big">18.625,03 TL</div>
+    <p class="hint">10 hisse 16 Haziran 2025'te 200 dolardan alındı, 15 Eylül 2026'da 260 dolardan satıldı. Her işlemde 1,50 dolar komisyon varsayıldı.</p>
+    <dl class="rows">
+      <div><dt>Satış hasılatı</dt><dd>126.179,26 TL</dd></div>
+      <div><dt>Alış maliyeti</dt><dd>78.700,98 TL</dd></div>
+      <div><dt>Enflasyonla artırılmış maliyet</dt><dd>107.554,23 TL</dd></div>
+      <div class="toplam"><dt>Tahmini vergi (%15)</dt><dd>2.793,75 TL</dd></div>
+    </dl>
+    <p class="hint">Endeksleme olmasaydı vergi 47.478,28 TL üzerinden hesaplanacaktı.</p>
+  </section>
+</div>
+</div>
+
+<section class="bolum"><h2>Hesap nasıl yapılıyor?</h2>
+  <ol class="nasil">
+    <li><b>Eşleştirme</b>Satılan hisse, o hissenin en eski alışıyla eşleştirilir (FIFO).</li>
+    <li><b>TL'ye çevirme</b>Alış ve satış, kendi günlerinin TCMB döviz alış kuruyla ayrı ayrı çevrilir.</li>
+    <li><b>Endeksleme</b>Yİ-ÜFE artışı %10 veya üzerindeyse alış maliyeti bu oranda artırılır.</li>
+    <li><b>Mahsup</b>Aynı yılın zararları kârlardan düşülür. Kalan tutar beyan edilir.</li>
+  </ol>
+  <p class="small" style="margin-top:20px">Kaynaklar: Gelir Vergisi Kanunu mükerrer 80 ve mükerrer 81. maddeler, TCMB gösterge niteliğindeki kurlar, TÜİK Yİ-ÜFE (2003=100). Endekslemede alış ve satış aylarından bir önceki ayın endeksi kullanılır.</p>
+  <p class="small"><b>Önemli:</b> Bu araç bir hesaplama yardımcısıdır; vergi danışmanlığı veya yatırım tavsiyesi değildir. Sonuçları beyanname vermeden önce bir mali müşavirle doğrulayın. Opsiyon, vadeli işlem, tahvil ve transferle gelen hisseler hesaba katılmaz.</p>
+</section>
+
+<section class="bolum" id="rehberler"><h2>Rehberler</h2><div class="rehber">
+<a href="/midas-vergi-beyani"><b>Midas kullananlar için beyan</b>Ekstre nereden alınır, beyannamede hangi alan doldurulur.</a>
+<a href="/ibkr-vergi-beyani"><b>IBKR kullananlar için beyan</b>Ekstreyi indirmekten beyannameye kadar bütün adımlar.</a>
+<a href="/yurt-disi-hisse-vergisi"><b>Yurt dışı hisse vergisi kuralları</b>Kim beyan eder, ne zaman, hangi oranla.</a>
+<a href="/yurt-disi-hisse-vergi-ornegi"><b>Baştan sona hesap örneği</b>Kur, komisyon ve endeksleme tek bir satışta.</a>
+<a href="/yi-ufe-endeksleme"><b>Yİ-ÜFE endekslemesi</b>Enflasyon vergilenecek kazancı nasıl düşürür.</a>
+<a href="/yurt-disi-temettu-beyani"><b>Temettü beyanı</b>Yıllık sınır ve ABD'de kesilen verginin mahsubu.</a>
+<a href="/yurt-disi-hisse-zarar-mahsubu"><b>Zararı kârdan düşme</b>Aynı yıl içindeki mahsup ve sınırları.</a>
+<a href="/yurt-disi-hisse-vergi-istisnasi"><b>İstisna var mı?</b>Satış kazancı ve temettüde neyin istisna olduğu.</a>
+</div></section>
+
+<section class="bolum sss"><h2>Sık sorulan sorular</h2>
+<details><summary>Midas veya başka bir aracı kurum kullanıyorum. Hesap yapabilir miyim?</summary><p>Evet. “Elle gir” bölümünden alış, satış ve temettülerinizi tek tek yazın; hesap aynı kurallarla yapılır. Dosya yükleme şu anda yalnızca IBKR'nin CSV ekstresini destekliyor.</p></details>
+<details><summary>Kazancım küçük, yine de beyan etmem gerekir mi?</summary><p>Yurt dışı hisse satış kazancında istisna tutarı yoktur; kazanç ne kadar olursa olsun beyan edilir. Temettüde ise yıllık sınır vardır: 2026 için 22.000 TL.</p></details>
+<details><summary>Zarar ettim, ne olacak?</summary><p>Aynı yıl içindeki zararlı satışlar kârlı satışlardan düşülür. Yıl zararla kapanırsa bu satışlardan vergi doğmaz, zarar sonraki yıla devretmez.</p></details>
+<details><summary>Satmadığım hisseler için vergi çıkar mı?</summary><p>Hayır. Satış kazancı hisse satıldığında doğar. Elinizde tuttuğunuz hissenin değer artışı beyan edilmez.</p></details>
+<details><summary>Verilerim nereye gidiyor?</summary><p>Hiçbir yere. Dosyanız da elle girdiğiniz işlemler de yalnızca tarayıcınızda işlenir. Sayfayı kapattığınızda silinir.</p></details>
+</section>
+
+<footer><span id="veriBilgi"></span><nav class="yasal" aria-label="Site bilgileri"><a href="/hakkinda">Hakkında</a><a href="/iletisim">İletişim</a><a href="/gizlilik-politikasi">Gizlilik ve Çerezler</a><a href="https://www.freelancervergi.com.tr" rel="noopener">Freelancer vergi hesaplama</a></nav></footer>
+</div>
+</main>
 
 <script src="engine.js"></script>
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var durum = { dosyalar: [], ornek: false, kurlar: null, yufe: null, gercekKur: false, tumu: false };
+  var durum = { dosyalar: [], ornek: false, kurlar: null, yufe: null, gercekKur: false, tumu: false, elle: [], elleKayitli: true };
 
   var ORNEK_CSV = [
     'Statement,Header,Field Name,Field Value',
@@ -245,6 +227,7 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
   function dosyaListesi() {
     var ul = $('dosyaListe');
     ul.innerHTML = durum.dosyalar.map(function (d, i) {
+      if (d.elle) return '';
       var n = d.islemler.length;
       return '<li><span>' + esc(d.dosya) + ' <span class="small">(' + n + ' işlem' + (d.donem ? ', ' + esc(d.donem) : '') + ')</span></span>' +
         '<button type="button" data-sil="' + i + '">Kaldır</button></li>';
@@ -255,6 +238,7 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     dosyaListesi();
     var kutu = $('sonuc'), d = $('durum');
     d.innerHTML = '';
+    $('bos').classList.toggle('hidden', durum.dosyalar.length > 0);
     if (!durum.dosyalar.length) { kutu.innerHTML = ''; $('adim2').classList.add('hidden'); return; }
 
     var kurlar = durum.kurlar;
@@ -273,6 +257,11 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     $('adim2').classList.remove('hidden');
 
     if (!yillar.length) {
+      $('adim2').classList.add('hidden');
+      if (durum.elle.length) {
+        kutu.innerHTML = '<section class="card"><h2>Şimdi satışı ekleyin</h2><p>Kaydınız alındı. Sonuç, bir satış veya temettü eklediğinizde burada görünür.</p>' + uyariKutusu(s.uyarilar) + '</section>';
+        return;
+      }
       kutu.innerHTML = '<section class="card"><h2>Satış veya temettü bulunamadı</h2><p>Bu dosyalarda hesaplanacak hisse satışı ya da temettü yok.</p>' + uyariKutusu(s.uyarilar) + '</section>';
       return;
     }
@@ -285,9 +274,9 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     var satirlar = s.eslesmeler.filter(function (m) { return m.satisTarihi.slice(0, 4) === sec.value; });
 
     var h = '';
-    h += '<section class="card">';
+    h += '<section class="card sonuckart">';
     if (durum.ornek) h += '<span class="tag">Örnek veri' + (ornekKur ? ' · kurlar yaklaşık, gerçek değil' : '') + '</span>';
-    h += '<div class="eyebrow">' + Y.yil + ' yılı · beyan edilecek değer artışı kazancı</div>';
+    h += '<div class="etiket">' + Y.yil + ' yılı için beyan edilecek satış kazancı</div>';
     h += '<div class="big">' + tl(Y.matrahTL) + '</div>';
     if (Y.netTL < 0) h += '<p class="hint">Yıl zararla kapandı (' + tl(Y.netTL) + '). Beyan edilecek kazanç yok; zarar sonraki yıla devretmez.</p>';
     else if (Y.satisAdedi === 0) h += '<p class="hint">Bu yıl hesaplanan hisse satışı yok.</p>';
@@ -299,9 +288,11 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     h += satir('Kârlı satışlar', '<span class="gain">' + tl(Y.karTL) + '</span>');
     h += satir('Zararlı satışlar', Y.zararTL > 0 ? '<span class="loss">−' + tl(Y.zararTL) + '</span>' : tl(0));
     h += satir('Net', tl(Y.netTL));
-    if (vergi !== null && Y.matrahTL > 0) h += satir('Tahmini gelir vergisi', '<b>' + tl(vergi) + '</b>');
+    if (Y.endeksliMaliyetTL > Y.maliyetTL) h += satir('Endekslemenin düşürdüğü kazanç', '<span class="gain">' + tl(Y.endeksliMaliyetTL - Y.maliyetTL) + '</span>');
+    if (vergi !== null && Y.matrahTL > 0) h += satir('Tahmini gelir vergisi', '<b>' + tl(vergi) + '</b>') +
+      satir('1. taksit (Mart ' + (Y.yil + 1) + ')', tl(vergi - Math.floor(vergi * 50) / 100)) + satir('2. taksit (Temmuz ' + (Y.yil + 1) + ')', tl(Math.floor(vergi * 50) / 100));
     h += '</dl>';
-    if (vergi !== null && Y.matrahTL > 0) h += '<p class="hint">Tahmini vergi, ' + Y.yil + ' gelir vergisi tarifesine göre ve yukarıda girdiğiniz diğer gelirlerin üzerine eklenerek hesaplanır. Ücret geliriniz varsa sonuç değişebilir.</p>';
+    if (vergi !== null && Y.matrahTL > 0) h += '<p class="hint">Tahmini vergi, ' + Y.yil + ' gelir vergisi tarifesine göre ve yukarıda girdiğiniz diğer gelirlerin üzerine eklenerek hesaplanır. Ücret geliriniz varsa sonuç değişebilir.' + (Y.temettuBeyan ? ' Temettünün vergisi bu tutara dahil değildir.' : '') + '</p>';
     else if (vergi === null && Y.matrahTL > 0) h += '<p class="hint">' + Y.yil + ' yılı için tarife tanımlı olmadığından tahmini vergi gösterilmiyor.</p>';
     if (Y.hesaplanamayan > 0) h += '<div class="warn"><b>' + Y.hesaplanamayan + ' satış hesaplanamadı.</b> Yukarıdaki tutar eksik. Aşağıdaki uyarılara bakın.</div>';
     h += '</section>';
@@ -331,7 +322,7 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     }
     // Ilgi testi: tiklama, Vercel Analytics'te /ayrintili-rapor goruntulemesi olarak sayilir.
     h += '<section class="card ilgi"><h2>Beyannameye nasıl yazacağım?</h2><p>Tutarların beyannamede nereye yazılacağını gösteren ayrıntılı bir rapor hazırlamayı düşünüyoruz.</p>';
-    h += '<a class="btn ghost" href="/ayrintili-rapor" target="_blank" rel="noopener" style="text-decoration:none">Ayrıntılı rapora bak</a></section>';
+    h += '<a class="btn ghost" href="/ayrintili-rapor" target="_blank" rel="noopener">Ayrıntılı rapora bak</a></section>';
     kutu.innerHTML = h;
   }
 
@@ -365,7 +356,132 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     return h + '</ul></details>';
   }
 
+  // ---------- Elle giris: kayitlar IBKR bicimine cevrilir, ayni motorla hesaplanir ----------
+  var ELLE_AD = 'Elle girilen işlemler';
+  function elleCsv(liste) {
+    var s = ['Statement,Header,Field Name,Field Value', 'Statement,Data,Title,Hisse Beyan elle giris',
+      'Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,Proceeds,Comm/Fee',
+      'Corporate Actions,Header,Asset Category,Currency,Report Date,Date/Time,Description',
+      'Dividends,Header,Currency,Date,Description,Amount', 'Withholding Tax,Header,Currency,Date,Description,Amount'];
+    liste.forEach(function (k) {
+      if (k.tur === 'AL' || k.tur === 'SAT') {
+        var y = k.tur === 'AL' ? 1 : -1;
+        s.push(['Trades,Data,Order,Stocks', k.pb, k.sembol, k.tarih, y * k.a, k.b, -y * k.a * k.b, -k.c].join(','));
+      } else if (k.tur === 'TEM') {
+        s.push(['Dividends,Data', k.pb, k.tarih, k.sembol + '(ELLE) Temettu', k.a].join(','));
+        if (k.b) s.push(['Withholding Tax,Data', k.pb, k.tarih, k.sembol + '(ELLE) Stopaj', -k.b].join(','));
+      } else s.push(['Corporate Actions,Data,Stocks', k.pb, k.tarih, k.tarih, k.sembol + '(ELLE) Split ' + k.a + ' for 1'].join(','));
+      s.push(['Elle,Data', k.tur, k.sembol, k.tarih, k.pb, k.a, k.b, k.c].join(','));
+    });
+    return s.join('\n');
+  }
+  function elleAnahtar(k) { return [k.tur, k.sembol, k.tarih, k.pb, k.a, k.b, k.c].join('|'); }
+  function elleOku(metin) {
+    return metin.split(/\r?\n/).filter(function (x) { return x.indexOf('Elle,Data,') === 0; }).map(function (x) {
+      var p = x.split(',');
+      return { tur: p[2], sembol: p[3], tarih: p[4], pb: p[5], a: Number(p[6]), b: Number(p[7]), c: Number(p[8]) };
+    }).filter(function (k) {
+      return /^(AL|SAT|TEM|BOL)$/.test(k.tur) && /^[A-Z0-9.\-]{1,12}$/.test(k.sembol) && /^\d{4}-\d\d-\d\d$/.test(k.tarih) && /^[A-Z]{3}$/.test(k.pb) && k.a > 0 && k.b >= 0 && k.c >= 0;
+    });
+  }
+  function elleGuncelle() {
+    if (durum.ornek) { durum.dosyalar = []; durum.ornek = false; }
+    durum.dosyalar = durum.dosyalar.filter(function (d) { return !d.elle; });
+    durum.elle.sort(function (a, b) { return a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0; });
+    if (durum.elle.length) {
+      var p = Engine.parseIBKR(elleCsv(durum.elle), ELLE_AD);
+      p.elle = true; durum.dosyalar.push(p);
+    }
+    var AD = { AL: 'Alış', SAT: 'Satış', TEM: 'Temettü', BOL: 'Bölünme' };
+    $('elleListe').innerHTML = durum.elle.map(function (k, i) {
+      var ac = k.tur === 'BOL' ? '1 hisse ' + adet(k.a) + ' oldu'
+        : k.tur === 'TEM' ? sy(k.a, 2) + ' ' + k.pb + (k.b ? ', kesilen ' + sy(k.b, 2) : '')
+        : adet(k.a) + ' × ' + k.b.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + ' = ' + sy(k.a * k.b, 2) + ' ' + k.pb + (k.c ? ', komisyon ' + sy(k.c, 2) : '');
+      return '<li><span><b>' + AD[k.tur] + ' · ' + esc(k.sembol) + '</b> ' + trh(k.tarih) + '<small>' + ac + '</small></span><button type="button" data-esil="' + i + '" aria-label="' + AD[k.tur] + ' ' + esc(k.sembol) + ' ' + trh(k.tarih) + ' kaydını sil">Sil</button></li>';
+    }).join('');
+    $('elleAlt').classList.toggle('hidden', !durum.elle.length);
+    ciz();
+  }
+  // "200,50" ve "200.50" kabul; "1.000" gibi belirsiz yazim reddedilir (null)
+  function sayiOku(id, bosSifir) {
+    var t = $(id).value.replace(/\s/g, '');
+    if (!t) return bosSifir ? 0 : NaN;
+    if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(t) || /^[1-9]\d{0,2}(,\d{3}){2,}$/.test(t)) return null;
+    if (t.indexOf(',') >= 0 && t.indexOf('.') >= 0) t = t.lastIndexOf(',') > t.lastIndexOf('.') ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+    else t = t.replace(',', '.');
+    return /^\d*\.?\d+$/.test(t) ? Number(t) : NaN;
+  }
+  function sekme(elle) {
+    $('skElle').setAttribute('aria-pressed', elle ? 'true' : 'false');
+    $('skDosya').setAttribute('aria-pressed', elle ? 'false' : 'true');
+    $('pElle').classList.toggle('hidden', !elle); $('pDosya').classList.toggle('hidden', elle);
+  }
+  function turDegisti() {
+    var t = $('eTur').value;
+    document.querySelectorAll('#elleForm [data-tur]').forEach(function (x) { x.classList.toggle('hidden', x.getAttribute('data-tur').split(' ').indexOf(t) < 0); });
+    $('eEkle').textContent = { AL: 'Alışı ekle', SAT: 'Satışı ekle', TEM: 'Temettüyü ekle', BOL: 'Bölünmeyi ekle' }[t];
+    $('eHata').textContent = '';
+  }
+  $('skElle').addEventListener('click', function () { sekme(true); });
+  $('skDosya').addEventListener('click', function () { sekme(false); });
+  $('eTur').addEventListener('change', turDegisti);
+  turDegisti();
+  function bugun() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  $('eTarih').max = bugun();
+  $('pElle').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('eTur').value, k = { tur: t, sembol: $('eSembol').value.trim().replace(/[İı]/g, 'I').toUpperCase(), tarih: $('eTarih').value, pb: $('ePb').value, a: 0, b: 0, c: 0 };
+    function hata(id, m) { $('eHata').textContent = m; $(id).focus(); }
+    if (!/^[A-Z0-9.\-]{1,12}$/.test(k.sembol)) return hata('eSembol', 'Hisse kodunu yazın, örneğin AAPL.');
+    if (!/^\d{4}-\d\d-\d\d$/.test(k.tarih)) return hata('eTarih', 'İşlem tarihini seçin.');
+    if (k.tarih < '2015-01-02' || k.tarih > bugun()) return hata('eTarih', 'Tarih 2 Ocak 2015 ile bugün arasında olmalı.');
+    var alan = t === 'TEM' ? [['eTem', 'a', 'Temettü tutarını'], ['eStp', 'b', 'Kesilen vergiyi', 1]] : t === 'BOL' ? [['eOran', 'a', 'Oranı']] : [['eAdet', 'a', 'Adedi'], ['eFiyat', 'b', 'Fiyatı'], ['eKom', 'c', 'Komisyonu', 1]];
+    for (var i = 0; i < alan.length; i++) {
+      var v = sayiOku(alan[i][0], alan[i][3]);
+      if (v === null) return hata(alan[i][0], alan[i][2] + ' binlik ayırıcı olmadan, ondalığı virgülle yazın: 1000 veya 1,25 gibi.');
+      if (isNaN(v) || (!alan[i][3] && !(v > 0))) return hata(alan[i][0], alan[i][2] + ' rakamla yazın.');
+      k[alan[i][1]] = v;
+    }
+    durum.elle.push(k); durum.elleKayitli = false;
+    $('eHata').textContent = '';
+    ['eAdet', 'eFiyat', 'eKom', 'eTem', 'eStp', 'eOran', 'eTarih'].forEach(function (id) { $(id).value = ''; });
+    elleGuncelle();
+  });
+  $('elleListe').addEventListener('click', function (e) {
+    var i = e.target.getAttribute('data-esil');
+    if (i === null) return;
+    durum.elle.splice(Number(i), 1); durum.elleKayitli = !durum.elle.length; elleGuncelle();
+  });
+  function indir(metin, ad) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([metin], { type: 'text/csv;charset=utf-8' }));
+    a.download = ad; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  $('elleKaydet').addEventListener('click', function () { indir(elleCsv(durum.elle), 'hisse-beyan-islemlerim.csv'); durum.elleKayitli = true; });
+  window.addEventListener('beforeunload', function (e) { if (!durum.elleKayitli) { e.preventDefault(); e.returnValue = ''; } });
+
+  (function () {
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    if (m === 2) { $('tkBaslik').textContent = 'Beyan dönemi açık: son gün 31 Mart'; }
+    else {
+      if (m > 2) y++;
+      var g = Math.round((Date.UTC(y, 2, 1) - Date.UTC(n.getFullYear(), m, n.getDate())) / 86400000);
+      $('tkBaslik').textContent = 'Beyan dönemine ' + g + ' gün kaldı';
+    }
+    $('tkYil').textContent = (y - 1) + ' kazançları';
+    document.querySelectorAll('.takvim li span:last-child').forEach(function (x) { x.textContent += ' ' + y; });
+  })();
+
   function dosyaEkle(ad, metin) {
+    if (metin.indexOf('Hisse Beyan elle giris') >= 0) {
+      var var_ = {}; durum.elle.forEach(function (k) { var_[elleAnahtar(k)] = true; });
+      var yeni = elleOku(metin).filter(function (k) { return !var_[elleAnahtar(k)]; });
+      if (!yeni.length && !durum.elle.length) { $('durum').innerHTML = '<div class="warn"><b>' + esc(ad) + ' okunamadı.</b> Dosyada kayıt bulunamadı.</div>'; return false; }
+      durum.elle = durum.elle.concat(yeni);
+      elleGuncelle(); sekme(true);
+      return true;
+    }
     var p = Engine.parseIBKR(metin, ad);
     if (!p.islemler.length && !p.temettuler.length) {
       var neden = p.uyarilar.length ? p.uyarilar[0].mesaj : 'Bu dosyada hisse işlemi bulunamadı.';
@@ -396,10 +512,12 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
   });
 
   $('ornekBtn').addEventListener('click', function () {
+    if (durum.dosyalar.length && !durum.ornek && !window.confirm('Eklediğiniz işlemler silinip örnek veri gösterilsin mi?')) return;
+    durum.elle = []; durum.elleKayitli = true; $('elleListe').innerHTML = ''; $('elleAlt').classList.add('hidden');
     durum.dosyalar = [Engine.parseIBKR(ORNEK_CSV, 'ornek-ekstre.csv')];
     durum.ornek = true; durum.tumu = false;
     ciz();
-    $('adim2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('sonuc').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   $('dosyaListe').addEventListener('click', function (e) {
@@ -419,12 +537,7 @@ footer{margin-top:28px;font-size:13.5px;color:var(--muted)}
     if (e.target.id !== 'csvBtn') return;
     var kurlar = durum.gercekKur ? durum.kurlar : ornekKurlar();
     var s = Engine.hesapla(Engine.birlestir(durum.dosyalar), kurlar, durum.yufe, ayarlar());
-    var blob = new Blob([Engine.csvDokum(s, $('yil').value)], { type: 'text/csv;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'hisse-beyan-' + $('yil').value + '.csv';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    indir(Engine.csvDokum(s, $('yil').value), 'hisse-beyan-' + $('yil').value + '.csv');
   });
 
   window.addEventListener('beforeprint', function () {
