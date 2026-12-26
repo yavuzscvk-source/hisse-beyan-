@@ -22,6 +22,7 @@ Yurt dışı hisse/temettü kazançlarının Türkiye'de beyanı için statik si
 - 25 Aralık (2): `midas-vergi-beyani.html` rehberi (kaynak: Midas yardım sayfaları; beyanname kodları 2025 yılı formundan, Mart 2027'de formla karşılaştırılmalı). Hesaplayıcı Midas dosyasını okumuyor, işlemler elle girilebiliyor.
 - 25 Aralık (3): `yufe.json`'a Ekim (5.998,51) ve Kasım 2026 (6.076,82) eklendi; düzeyler ikincil tablolardan, TÜİK'in aylık/yıllık/yılbaşı oranlarıyla sağlandı (TÜİK veri portalı otomatik okumaya 403 veriyor). 2026 satışları için tamam; Aralık değeri 2027 Ocak satışları için gerekli (`son_ay` da güncellenmeli).
 - 25 Aralık (4): yeni tasarım: ortak `stil.css` (color-factory-privacy hariç bütün sayfalar), kendi sunduğumuz yazı tipi `font/` (Schibsted Grotesk, OFL), `og.png`. Ana sayfada “Elle gir”: kayıtlar `elleCsv()` ile IBKR biçimine çevrilip aynı motorla hesaplanır (alış, satış, temettü, bölünme); liste dosya olarak saklanıp geri yüklenebilir, tarayıcıda kalıcı kayıt yok. Beyan takvimi sayacı, taksitler ve SSS eklendi. Logodaki ₺ sistem yazı tipiyle yazılmalı (SG'de £'ye benziyor).
+- 26 Aralık: `vercel.json`'a güvenlik başlıkları eklendi (nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy).
 - 10 Aralık: `.claude/` eklendi: `claude-code-setup` eklentisi açık; `.claude/hooks/sayfa_kontrol.py` kökteki bir `.html` yazılınca sitemap kaydı, Analytics betiği, freelancervergi.com.tr linki ve (yasal sayfalar hariç) JSON-LD yoksa uyarır. `.claude` `.vercelignore`'da.
 
 ## Kullanıcı ve çalışma şekli
